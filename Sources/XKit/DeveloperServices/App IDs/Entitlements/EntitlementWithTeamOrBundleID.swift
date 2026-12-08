@@ -50,6 +50,16 @@ extension Entitlements {
             entitlements.removeAll { teamOrBundleIDSet.contains(ObjectIdentifier(type(of: $0))) }
             entitlements += teamOrBundleIDTypes.map { $0.init(teamID: teamID, bundleID: bundleID) }
 
+            // the key-value store is only set when the build asks for it. A team-prefixed store is
+            // kept (the profile grants `<team>.*`); anything else, such as Xcode's unexpanded
+            // `$(TeamIdentifierPrefix)$(CFBundleIdentifier)`, becomes the app's own store.
+            if let index = entitlements.firstIndex(where: { $0 is UbiquityKVStoreEntitlement }),
+               let store = entitlements[index] as? UbiquityKVStoreEntitlement,
+               !(store.rawValue.hasPrefix(teamPrefix) && !store.rawValue.contains("*")
+                   && !store.rawValue.contains("$(")) {
+                entitlements[index] = UbiquityKVStoreEntitlement(rawValue: "\(teamPrefix)\(bundleID)")
+            }
+
             guard !sharedGroups.isEmpty,
                   let index = entitlements.firstIndex(where: { $0 is KeychainAccessGroupsEntitlement }),
                   let own = entitlements[index] as? KeychainAccessGroupsEntitlement
