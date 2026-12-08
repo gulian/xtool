@@ -30,7 +30,17 @@ extension EntitlementContainer {
         HomeKitEntitlement.self,
         HealthKitEntitlement.self,
         AppleSignInEntitlement.self,
+        UbiquityKVStoreEntitlement.self,
     ]
+}
+
+/// The iCloud key-value store (`NSUbiquitousKeyValueStore`). Xcode writes
+/// `$(TeamIdentifierPrefix)$(CFBundleIdentifier)`; see `Entitlements.update(teamID:bundleID:)`.
+public struct UbiquityKVStoreEntitlement: Entitlement, RawRepresentable {
+    public static let identifier = "com.apple.developer.ubiquity-kvstore-identifier"
+
+    public var rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
 }
 
 public struct ApplicationIdentifierEntitlement: Entitlement, RawRepresentable {

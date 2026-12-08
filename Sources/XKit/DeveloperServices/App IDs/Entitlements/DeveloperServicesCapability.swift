@@ -77,6 +77,23 @@ extension AppGroupEntitlement: EntitlementWithCapability {
     }
 }
 
+extension UbiquityKVStoreEntitlement: EntitlementWithCapability {
+    var capability: DeveloperServicesCapability {
+        // The key-value store needs no container, only the iCloud capability. XCODE_6 is
+        // the CloudKit-compatible variant, XCODE_5 the legacy one.
+        DeveloperServicesCapability(
+            .icloud,
+            isFree: false,
+            settings: [
+                .init(
+                    key: .init(.icloudVersion),
+                    options: [.init(key: .init(.xcode6))]
+                )
+            ]
+        )
+    }
+}
+
 extension AppleSignInEntitlement: EntitlementWithCapability {
     var capability: DeveloperServicesCapability {
         // A primary App ID: the app is its own Sign in with Apple group.
