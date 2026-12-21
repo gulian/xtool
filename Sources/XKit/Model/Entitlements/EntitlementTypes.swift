@@ -27,6 +27,7 @@ extension EntitlementContainer {
         InterAppAudioEntitlement.self,
         WirelessAccessoryEntitlement.self,
         WiFiAwareEntitlement.self,
+        CommunicationNotificationsEntitlement.self,
         HomeKitEntitlement.self,
         HealthKitEntitlement.self,
         AppleSignInEntitlement.self,
@@ -211,6 +212,17 @@ public struct WiFiAwareEntitlement: Entitlement, RawRepresentable {
         var container = encoder.singleValueContainer()
         try container.encode(rawValue)
     }
+}
+
+/// Communication notifications: the sender's picture on a notification.
+///
+/// App Store Connect's API has no capability for it: enable "Communication Notifications" on the
+/// App ID in the developer portal, and the profiles made afterwards carry it.
+public struct CommunicationNotificationsEntitlement: Entitlement, RawRepresentable {
+    public static let identifier = "com.apple.developer.usernotifications.communication"
+
+    public var rawValue: Bool
+    public init(rawValue: Bool) { self.rawValue = rawValue }
 }
 
 public struct HomeKitEntitlement: Entitlement, RawRepresentable {
