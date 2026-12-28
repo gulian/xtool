@@ -102,7 +102,14 @@ private actor ConnectionManager {
         self.clientsDict = Dictionary(try USBMux.allDevices().compactMap { dev -> (ConnectionKey, ConnectionValue)? in
             guard searchMode.allows(dev.connectionType) else { return nil }
             let key = ConnectionKey(udid: dev.udid, connectionType: dev.connectionType)
-            return try (key, ConnectionValue(key: key))
+            // A device can be advertised over the network yet unreachable (e.g. an iPhone
+            // that is asleep): skip it rather than failing the whole search.
+            do {
+                return try (key, ConnectionValue(key: key))
+            } catch {
+                FileHandle.standardError.write(Data("warning: skipping unreachable device \(dev.udid): \(error)\n".utf8))
+                return nil
+            }
         }) { _, b in b }
 
         let events = try USBMux.subscribe()
