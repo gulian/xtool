@@ -181,3 +181,15 @@ extension WiFiAwareEntitlement: EntitlementWithCapability {
         DeveloperServicesCapability(rawName: "WIFI_AWARE", isFree: false)
     }
 }
+
+extension HotspotConfigurationEntitlement: EntitlementWithCapability {
+    var capability: DeveloperServicesCapability {
+        DeveloperServicesCapability(.hotSpot, isFree: false)
+    }
+}
+
+extension AccessWiFiInformationEntitlement: EntitlementWithCapability {
+    var capability: DeveloperServicesCapability {
+        DeveloperServicesCapability(.accessWifiInformation, isFree: false)
+    }
+}

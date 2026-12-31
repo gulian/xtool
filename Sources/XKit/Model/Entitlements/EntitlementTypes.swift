@@ -27,6 +27,8 @@ extension EntitlementContainer {
         InterAppAudioEntitlement.self,
         WirelessAccessoryEntitlement.self,
         WiFiAwareEntitlement.self,
+        HotspotConfigurationEntitlement.self,
+        AccessWiFiInformationEntitlement.self,
         CommunicationNotificationsEntitlement.self,
         HomeKitEntitlement.self,
         HealthKitEntitlement.self,
@@ -212,6 +214,22 @@ public struct WiFiAwareEntitlement: Entitlement, RawRepresentable {
         var container = encoder.singleValueContainer()
         try container.encode(rawValue)
     }
+}
+
+/// Joining a Wi-Fi network chosen by the app (`NEHotspotConfiguration`).
+public struct HotspotConfigurationEntitlement: Entitlement, RawRepresentable {
+    public static let identifier = "com.apple.developer.networking.HotspotConfiguration"
+
+    public var rawValue: Bool
+    public init(rawValue: Bool) { self.rawValue = rawValue }
+}
+
+/// Reading the current Wi-Fi network (`NEHotspotNetwork.fetchCurrent`).
+public struct AccessWiFiInformationEntitlement: Entitlement, RawRepresentable {
+    public static let identifier = "com.apple.developer.networking.wifi-info"
+
+    public var rawValue: Bool
+    public init(rawValue: Bool) { self.rawValue = rawValue }
 }
 
 /// Communication notifications: the sender's picture on a notification.
